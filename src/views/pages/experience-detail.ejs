@@ -1,0 +1,27 @@
+<%- layout('../layouts/main') -%>
+
+<article class="prose max-w-none">
+  <% if (experience && experience.frontmatter) { %>
+    <h1 class="text-3xl font-bold text-gray-900 mb-6"><%= experience.frontmatter.title %></h1>
+    <div class="flex items-start space-x-4 mb-6">
+      <div class="flex-shrink-0">
+        <time class="text-indigo-600 font-medium"><%= new Date(experience.frontmatter.startDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %> – 
+          <% if (experience.frontmatter.endDate) { %>
+            <%= new Date(experience.frontmatter.endDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %>
+          <% } else { %>
+            Present
+          <% } %>
+        </time>
+      </div>
+      <div>
+        <p class="text-indigo-600 font-medium mb-2"><%= experience.frontmatter.company %></p>
+        <% if (experience.frontmatter.location) { %>
+          <p class="text-gray-500 mb-2"><%= experience.frontmatter.location %></p>
+          <% } %>
+      </div>
+    </div>
+    <div class="mb-8"><%= experience.content %></div>
+  <% } else { %>
+    <p class="text-gray-500 text-center py-12">Experience not found.</p>
+  <% } %>
+</article>

@@ -1,0 +1,16 @@
+<%- layout('../layouts/main') -%>
+
+<section class="mb-12">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">Projects</h1>
+  <p class="text-lg text-gray-600 mb-8">A showcase of my professional and personal projects</p>
+</section>
+
+<% if (projects && projects.length > 0) { %>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% projects.forEach(function(project) { %>
+      <%- include('../partials/projectCard', { project: project }) %>
+    <% }) %>
+  </div>
+% } else { %
+  <p class="text-gray-500 text-center py-12">No projects found.</p>
+% }%

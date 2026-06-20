@@ -1,0 +1,27 @@
+<%- layout('../layouts/main') -%>
+
+<section class="mb-12">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">
+    Welcome to My Portfolio
+  </h1>
+  <p class="text-lg text-gray-600 mb-8">
+    I'm a passionate developer specializing in building scalable web applications and creating exceptional user experiences.
+  </p>
+  <div class="flex flex-wrap gap-4">
+    <%- include('../partials/button', { text: 'About Me', url: '/about', variant: 'primary' }) %>
+    <%- include('../partials/button', { text: 'View Projects', url: '/projects', variant: 'secondary' }) %>
+  </div>
+</section>
+
+<section>
+  <h2 class="text-2xl font-semibold text-gray-800 mb-4">Featured Projects</h2>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% if (projects && projects.length > 0) { %>
+      <% projects.slice(0, 3).forEach(function(project) { %>
+        <%- include('../partials/projectCard', { project: project }) %>
+      <% }) %>
+    <% } else { %>
+      <p class="col-span-3 text-gray-500 text-center py-8">No projects found.</p>
+    <% } %>
+  </div>
+</section>

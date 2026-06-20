@@ -1,0 +1,13 @@
+<%- layout('../layouts/main') -%>
+
+<article class="prose max-w-none">
+  <% if (skills && skills.frontmatter) { %>
+    <h1 class="text-3xl font-bold text-gray-900 mb-6"><%= skills.frontmatter.title || 'Skills' %></h1>
+    <% if (skills.frontmatter.description) { %>
+      <p class="text-lg text-gray-600 mb-8"><%= skills.frontmatter.description %></p>
+    <% } %>
+    <div><%= skills.content %></div>
+  <% } else { %>
+    <p class="text-gray-500 text-center py-12">Skills content not found.</p>
+  <% } %>
+</article>

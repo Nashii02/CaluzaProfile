@@ -1,0 +1,33 @@
+<%- layout('../layouts/main') -%>
+
+<section class="mb-12">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">Experience</h1>
+  <p class="text-lg text-gray-600 mb-8">My professional experience and work history</p>
+</section>
+
+% if (experiences && experiences.length > 0) { %
+  <div class="space-y-8">
+    <% experiences.forEach(function(experience) { %>
+      <div class="border-l-4 border-indigo-500 pl-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <time class="text-indigo-600 font-medium"><%= new Date(experience.frontmatter.startDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %> – 
+              <% if (experience.frontmatter.endDate) { %>
+                <%= new Date(experience.frontmatter.endDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %>
+              <% } else { %>
+                Present
+              <% } %>
+            </time>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2"><%= experience.frontmatter.title %></h3>
+            <p class="text-indigo-600 font-medium mb-2"><%= experience.frontmatter.company %></p>
+            <p><%= experience.content %></p>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+% } else { %
+  <p class="text-gray-500 text-center py-12">No experience found.</p>
+% }%

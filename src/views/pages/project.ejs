@@ -1,0 +1,20 @@
+<%- layout('../layouts/main') -%>
+
+<article class="prose max-w-none">
+  <% if (project && project.frontmatter) { %>
+    <h1 class="text-3xl font-bold text-gray-900 mb-6"><%= project.frontmatter.title %></h1>
+    <% if (project.frontmatter.date) { %>
+      <p class="text-sm text-gray-500 mb-6"><%= new Date(project.frontmatter.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+    <% } %>
+    <div class="mb-8"><%= project.content %></div>
+    <% if (project.frontmatter.tags && project.frontmatter.tags.length > 0) { %>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <% project.frontmatter.tags.forEach(function(tag) { %>
+          <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full"><%= tag %></span>
+        <% }) %>
+      </div>
+    <% } %>
+  <% } else { %>
+    <p class="text-gray-500 text-center py-12">Project not found.</p>
+  <% } %>
+</article>

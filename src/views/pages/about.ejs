@@ -1,0 +1,13 @@
+<%- layout('../layouts/main') -%>
+
+<article class="prose max-w-none">
+  <% if (about && about.frontmatter) { %>
+    <h1 class="text-3xl font-bold text-gray-900 mb-6"><%= about.frontmatter.title || 'About Me' %></h1>
+    <% if (about.frontmatter.description) { %>
+      <p class="text-lg text-gray-600 mb-8"><%= about.frontmatter.description %></p>
+    <% } %>
+    <div><%= about.content %></div>
+  <% } else { %>
+    <p class="text-gray-500 text-center py-12">About content not found.</p>
+  <% } %>
+</article>

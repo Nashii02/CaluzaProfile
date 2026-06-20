@@ -15,15 +15,6 @@ class EmailService {
           pass: process.env.SMTP_PASS
         }
       });
-    } else if (process.env.NODE_ENV === 'production' && process.env.SENDGRID_API_KEY) {
-      // Production SendGrid configuration
-      this.transporter = nodemailer.createTransport({
-        service: 'SendGrid',
-        auth: {
-          user: 'apikey',
-          pass: process.env.SENDGRID_API_KEY
-        }
-      });
     } else {
       // Development: use a mock transporter that logs to console
       this.transporter = nodemailer.createTransport({

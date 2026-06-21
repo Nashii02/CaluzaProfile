@@ -1,0 +1,24 @@
+<!-- Project Card Component -->
+
+<% var title = typeof title !== 'undefined' ? title : 'Project Title'; %>
+<% var description = typeof description !== 'undefined' ? description : 'Project description goes here.'; %>
+<% var imageUrl = typeof imageUrl !== 'undefined' ? imageUrl : '/assets/placeholder.jpg'; %>
+<% var linkUrl = typeof linkUrl !== 'undefined' ? linkUrl : '#'; %>
+<% var ShowGitHub = typeof ShowGitHub !== 'undefined' ? ShowGitHub : false; %>
+<% var githubUrl = typeof githubUrl !== 'undefined' ? githubUrl : '#'; %>
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+  <% if (imageUrl) { %>
+    <img src="<%= imageUrl %>" alt="<%= title %>" class="w-full h-48 object-cover">
+  <% } %>
+  <div class="p-6">
+    <h3 class="text-xl font-semibold text-gray-900 mb-2"><%= title %></h3>
+    <p class="text-gray-600 mb-4"><%= description %></p>
+    <div class="flex justify-between items-center">
+      <a href="<%= linkUrl %>" class="bg-primary-500 hover:bg-primary-600 text-white font-medium py-1 px-3 rounded-md text-sm">View Project</a>
+      <% if (ShowGitHub) { %>
+        <a href="<%= githubUrl %>" class="text-primary-500 hover:text-primary-600">GitHub <svg class="inline h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1.72 5.09 3a5.07 5.07 0 00.91 3 5.44 5.44 0 006.44 7h-.01c.35 1.46.68 3.05.94 5.18V20z" /></svg></a>
+      <% } %>
+    </div>
+  </div>
+</div>

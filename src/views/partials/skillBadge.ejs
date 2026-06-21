@@ -1,0 +1,11 @@
+<!-- Skill Badge Component -->
+
+<% var skill = typeof skill !== 'undefined' ? skill : 'Skill'; %>
+<% var variant = typeof variant !== 'undefined' ? variant : 'primary'; %>
+
+<% var bgColor = variant === 'primary' ? 'bg-primary-100' : 'bg-secondary-100'; %>
+<% var textColor = variant === 'primary' ? 'text-primary-800' : 'text-secondary-800'; %>
+
+<span class="inline-flex items-center px-3 py-1 text-sm font-medium <%= bgColor %> <%= textColor %> rounded-full">
+  <%= skill %>
+</span>

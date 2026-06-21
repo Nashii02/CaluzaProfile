@@ -1,14 +1,14 @@
 <!-- Button Component -->
-<!-- Usage: <%- include('../partials/button', { text: 'Click me', url: '#', variant: 'primary' }) %> -->
+
 <% var variant = typeof variant !== 'undefined' ? variant : 'primary'; %>
 <% var url = typeof url !== 'undefined' ? url : '#'; %>
 <% var text = typeof text !== 'undefined' ? text : 'Button'; %>
 <% var disabled = typeof disabled !== 'undefined' && disabled; %>
 
 <% if (variant === 'primary') { %>
-  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed' %>"><%= text %></a>
+  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed' %>"><%= text %></a>
 <% } else if (variant === 'secondary') { %>
-  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2.focus:ring-indigo-500 disabled:cursor-not-allowed' %>" ><%= text %></a>
+  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'border border-primary-300 hover:bg-primary-50 text-primary-600 font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2.focus:ring-primary-500 disabled:cursor-not-allowed' %>" ><%= text %></a>
 <% } else { %>
-  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'text-indigo-600 hover:text-indigo-800 font-medium py-2 px-4 focus:underline disabled:cursor-not-allowed' %>" ><%= text %></a>
+  <a href="<%= url %>" class="<%= disabled ? 'opacity-50 cursor-not-allowed' : 'text-primary-600 hover:text-primary-800 font-medium py-2 px-4 focus:underline disabled:cursor-not-allowed' %>" ><%= text %></a>
 <% } %>

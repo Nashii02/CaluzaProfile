@@ -17,7 +17,8 @@ const homeController = {
         twitterUrl: ogUrl,
         twitterTitle: 'Home - Caluza Portfolio',
         twitterDescription: 'Welcome to my professional portfolio showcasing my skills, projects, and experience.',
-        twitterImage: `${req.protocol}://${req.get('host')}/assets/og-image.jpg`
+        twitterImage: `${req.protocol}://${req.get('host')}/assets/og-image.jpg`,
+        projects: []
       });
     } catch (error) {
       console.error('Error rendering home page:', error);

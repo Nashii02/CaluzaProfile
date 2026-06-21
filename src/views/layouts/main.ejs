@@ -17,15 +17,13 @@
   <meta property="twitter:title" content="<%= typeof twitterTitle !== 'undefined' ? twitterTitle : ogTitle %>">
   <meta property="twitter:description" content="<%= typeof twitterDescription !== 'undefined' ? twitterDescription : ogDescription %>">
   <meta property="twitter:image" content="<%= typeof twitterImage !== 'undefined' ? twitterImage : ogImage %>">
-  <!-- Tailwind CSS via CDN for development -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Optional: custom CSS will be placed here after build -->
   <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <!-- Google Fonts (optional) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-gray-50 text-gray-900 antialiased font-[Inter] sans-serif">
+<body class="bg-secondary-50 text-secondary-900 antialiased font-[Inter] sans-serif">
   <%- include('../partials/header') %>
   <main class="max-w-7xl mx-auto px-4 py-8">
     <%== body %>
